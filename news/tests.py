@@ -46,6 +46,41 @@ class NewsroomTests(TestCase):
         self.assertEqual(schema['headline'],'A verified story')
         self.assertEqual(schema['mainEntityOfPage']['@id'],settings.SITE_URL+'/story/verified/')
         self.assertLessEqual(len(article.context['seo_title']),70)
+    def test_article_metadata_preserves_the_complete_seo_title(self):
+        title = 'Okoth Obado Sentenced to 25 Years for Sharon Otieno Murder'
+        self.article.seo_title = title
+        self.article.save(update_fields=['seo_title'])
+        response = self.client.get(self.article.get_absolute_url())
+        self.assertContains(response, f'<title>{title}</title>')
+        self.assertContains(response, f'property="og:title" content="{title}"')
+        self.assertContains(response, f'name="twitter:title" content="{title}"')
+
+    def test_long_fallback_title_ends_at_a_word_boundary(self):
+        self.article.title = (
+            'Okoth Obado Sentenced to 25 Years for Sharon Otieno Murder in High Court Ruling'
+        )
+        self.article.save(update_fields=['title'])
+        response = self.client.get(self.article.get_absolute_url())
+        self.assertEqual(
+            response.context['seo_title'],
+            'Okoth Obado Sentenced to 25 Years for Sharon Otieno… | Cedarmond TV',
+        )
+
+    @override_settings(
+        SITE_URL='https://cedarmondtv.co.ke',
+        ALLOWED_HOSTS=['cedarmondtv.co.ke', 'www.cedarmondtv.co.ke', 'localhost'],
+    )
+    def test_www_permanently_redirects_to_the_canonical_host(self):
+        path = '/search/?q=Kenya%20news&page=2'
+        destination = f'https://cedarmondtv.co.ke{path}'
+        response = self.client.get(path, HTTP_HOST='www.cedarmondtv.co.ke', secure=True)
+        self.assertRedirects(response, destination, status_code=301, fetch_redirect_response=False)
+        response = self.client.post('/contact/', HTTP_HOST='www.cedarmondtv.co.ke', secure=True)
+        self.assertEqual(response.status_code, 308)
+        self.assertEqual(response['Location'], 'https://cedarmondtv.co.ke/contact/')
+        for host in ('cedarmondtv.co.ke', 'localhost'):
+            self.assertEqual(self.client.get('/healthz/', HTTP_HOST=host, secure=True).status_code, 200)
+
     def test_sitemap_lists_public_content_and_excludes_private_content(self):
         topic=Tag.objects.create(name='Accountability',slug='accountability')
         self.article.tags.add(topic)

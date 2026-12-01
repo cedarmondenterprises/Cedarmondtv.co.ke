@@ -9,6 +9,8 @@ for(const path of ['/','/search/','/contact/','/admin/login/']) {
   });
 }
 test('optional analytics waits for consent',async({page})=>{
+  // CookieConsent hides its banner from automated browsers by default.
+  await page.addInitScript(() => Object.defineProperty(navigator, 'webdriver', {get: () => false}));
   const requests=[];
   await page.route('https://analytics.example.test/**',route=>{requests.push(route.request().url());return route.fulfill({body:'',contentType:'application/javascript'});});
   await page.goto('/');
