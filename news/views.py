@@ -56,8 +56,18 @@ def absolute_image_url(image):
 
 
 def branded_title(title):
+    title = ' '.join(title.split())
     suffix = ' | Cedarmond TV'
-    return f'{Truncator(title).chars(70 - len(suffix))}{suffix}'
+    max_length = 70
+    if len(title) + len(suffix) <= max_length:
+        return title + suffix
+    if len(title) <= max_length:
+        return title
+
+    prefix_length = max_length - len(suffix) - len('…')
+    whole_words, separator, _ = title[:prefix_length + 1].rpartition(' ')
+    prefix = whole_words if separator else title[:prefix_length]
+    return f'{prefix}…{suffix}'
 
 
 def home(request):
