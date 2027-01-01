@@ -7,7 +7,7 @@ from django.db.models import Sum
 from django.urls import path
 from django.utils import timezone
 from simple_history.admin import SimpleHistoryAdmin
-from .models import BackupSettings, ElectionDeadline,HomepageItem, Article, ArticleDailyView, Category, Author, Tag, Subscription, ReaderMessage, AdPlacement, AdSenseConfiguration, BreakingNewsTicker, LiveBlog, LiveBlogUpdate, Page, Campaign, MediaAsset, DraftRecovery, StoryComment, ElectionDeadline
+from .models import BackupSettings, ElectionDeadline,HomepageItem,ConsentStat, Article, ArticleDailyView, Category, Author, Tag, Subscription, ReaderMessage, AdPlacement, AdSenseConfiguration, BreakingNewsTicker, LiveBlog, LiveBlogUpdate, Page, Campaign, MediaAsset, DraftRecovery, StoryComment, ElectionDeadline
 from .newsletter import queue_campaign
 admin.site.site_header = 'Cedarmond TV · Newsroom'
 admin.site.site_title = 'Cedarmond TV Newsroom'
@@ -347,3 +347,7 @@ class BackupSettingsAdmin(admin.ModelAdmin):
 @admin.register(HomepageItem)
 class HomepageItemAdmin(admin.ModelAdmin):
  list_display=('kind','title','verdict','position','active','updated_at');list_filter=('kind','active');list_editable=('position','active')
+
+@admin.register(ConsentStat)
+class ConsentStatAdmin(admin.ModelAdmin):
+ list_display=('date','accepted','rejected');readonly_fields=('date','accepted','rejected')

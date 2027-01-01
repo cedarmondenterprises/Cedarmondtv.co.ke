@@ -17,7 +17,7 @@
   if (progress) { const update = () => { const total = document.documentElement.scrollHeight - innerHeight; progress.style.width = (total > 0 ? Math.min(100, scrollY / total * 100) : 100) + '%'; }; addEventListener('scroll', update, {passive:true}); update(); }
   const banner=document.querySelector('#consent-banner');
   if(banner && !localStorage.getItem('cedarmond-consent')) banner.hidden=false;
-  const setConsent=v=>{try{localStorage.setItem('cedarmond-consent',v)}catch{} banner.hidden=true;};
+  const setConsent=v=>{try{localStorage.setItem('cedarmond-consent',v)}catch{} banner.hidden=true;fetch('/consent-stat/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded','X-CSRFToken':document.cookie.match(/csrftoken=([^;]+)/)?.[1]||''},body:'choice='+v,keepalive:true}).catch(()=>{});};
   document.querySelector('#consent-accept')?.addEventListener('click',()=>setConsent('accepted'));
   document.querySelector('#consent-reject')?.addEventListener('click',()=>setConsent('rejected'));
   const burger=document.querySelector('.hamburger'),drawer=document.querySelector('#site-drawer'),backdrop=document.querySelector('.drawer-backdrop'),closeBtn=document.querySelector('.drawer-close');

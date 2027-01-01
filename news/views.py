@@ -21,7 +21,7 @@ from django.views.decorators.http import require_http_methods
 from django.utils import timezone
 from django.utils.html import strip_tags
 from django.utils.text import Truncator
-from .models import ElectionDeadline, HomepageItem, Article, ArticleDailyView, ArticleURL, Category, Author, LiveBlog, LiveBlogUpdate, Tag, Subscription, Page, StoryComment
+from .models import ElectionDeadline, HomepageItem, ConsentStat, Article, ArticleDailyView, ArticleURL, Category, Author, LiveBlog, LiveBlogUpdate, Tag, Subscription, Page, StoryComment
 from .analytics import record_article_view
 from .forms import SubscribeForm, ContactForm, StoryCommentForm
 
@@ -440,3 +440,14 @@ def ads_txt(request):
         return HttpResponse('',content_type='text/plain')
     publisher=config.publisher_id.removeprefix('ca-pub-')
     return HttpResponse(f'google.com, pub-{publisher}, DIRECT, f08c47fec0942fa0\n',content_type='text/plain')
+
+from django.views.decorators.http import require_POST
+from django.http import JsonResponse
+from django.db.models import F
+@require_POST
+def consent_stat(request):
+    choice=request.POST.get('choice')
+    if choice not in ('accepted','rejected'): return JsonResponse({'ok':False},status=400)
+    stat,_=ConsentStat.objects.get_or_create(date=timezone.localdate())
+    ConsentStat.objects.filter(pk=stat.pk).update(**{choice:F(choice)+1})
+    return JsonResponse({'ok':True})

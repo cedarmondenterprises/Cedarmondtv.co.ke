@@ -29,6 +29,7 @@ urlpatterns = [
     path('newsletter/confirm/<str:token>/', views.subscription_action, {'action': 'confirm'}),
     path('newsletter/unsubscribe/<str:token>/', views.subscription_action, {'action': 'unsubscribe'}),
     path('contact/', views.contact, name='contact'),
+    path('consent-stat/', views.consent_stat, name='consent_stat'),
     path('pages/<slug:slug>/', views.page, name='page'),
     path('feed.xml', LatestFeed(), name='feed'),
     path('sitemap.xml', sitemap, {'sitemaps': {

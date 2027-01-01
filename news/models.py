@@ -450,3 +450,10 @@ class HomepageItem(models.Model):
     updated_at=models.DateTimeField(auto_now=True)
     class Meta: ordering=['kind','position','-updated_at']
     def __str__(self): return f'{self.get_kind_display()}: {self.title}'
+
+class ConsentStat(models.Model):
+    date=models.DateField(unique=True,db_index=True)
+    accepted=models.PositiveIntegerField(default=0)
+    rejected=models.PositiveIntegerField(default=0)
+    class Meta: ordering=['-date'];verbose_name='cookie consent stat';verbose_name_plural='cookie consent stats'
+    def __str__(self): return f'{self.date}: {self.accepted} accepted, {self.rejected} rejected'
