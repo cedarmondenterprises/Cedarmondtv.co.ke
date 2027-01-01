@@ -95,6 +95,13 @@ class Article(models.Model):
     def show_card_date(self):
         return bool(self.published_at and timezone.localtime(self.published_at).date() != timezone.localdate())
     @property
+    def body_halves(self):
+        import re
+        parts=re.split(r'(</p>)',self.rendered_body)
+        paras=[''.join(parts[i:i+2]) for i in range(0,len(parts)-1,2)]
+        mid=max(1,len(paras)//2)
+        return ''.join(paras[:mid]),''.join(paras[mid:])
+    @property
     def what_to_know_bullets(self):
         return [line.strip(' -•') for line in self.what_to_know.splitlines() if line.strip()][:3]
     @property
