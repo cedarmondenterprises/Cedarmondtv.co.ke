@@ -98,7 +98,11 @@ class Article(models.Model):
     @property
     def reading_minutes(self): return max(1,math.ceil(len(strip_tags(self.body).split())/220))
     @property
-    def rendered_body(self): return sanitize_html(self.body)
+    def rendered_body(self):
+        body=sanitize_html(self.body)
+        body=re.sub(r'\b(?:KSh|Sh)\s?([\d,.]+)\s*(?:billion|Billion)\b',r'KSh\1bn',body)
+        body=re.sub(r'\b(?:KSh|Sh)\s?([\d,.]+)\s*(?:million|Million)\b',r'KSh\1m',body)
+        return re.sub(r'\bSh\s?([\d,.]+)',r'KSh\1',body)
     @property
     def display_image(self): return self.image or (self.media_asset.image if self.media_asset_id else None)
     @property
@@ -312,7 +316,11 @@ class Page(models.Model):
     def __str__(self): return self.title
     def get_absolute_url(self): return reverse('page',args=[self.slug])
     @property
-    def rendered_body(self): return sanitize_html(self.body)
+    def rendered_body(self):
+        body=sanitize_html(self.body)
+        body=re.sub(r'\b(?:KSh|Sh)\s?([\d,.]+)\s*(?:billion|Billion)\b',r'KSh\1bn',body)
+        body=re.sub(r'\b(?:KSh|Sh)\s?([\d,.]+)\s*(?:million|Million)\b',r'KSh\1m',body)
+        return re.sub(r'\bSh\s?([\d,.]+)',r'KSh\1',body)
     def save(self,*args,**kwargs):
         self.body=sanitize_html(self.body)
         super().save(*args,**kwargs)

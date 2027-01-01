@@ -9,7 +9,7 @@
   if (save) {
     const key = 'cedarmond-saved-' + save.dataset.slug;
     try {
-      const refresh = () => { const saved = localStorage.getItem(key) === '1'; save.setAttribute('aria-pressed', String(saved)); save.textContent = saved ? 'Saved ✓' : 'Save story'; };
+      const refresh = () => { const saved = localStorage.getItem(key) === '1'; save.setAttribute('aria-pressed', String(saved)); save.querySelector('.save-label').textContent = saved ? 'Saved ✓' : 'Save story'; };
       refresh(); save.addEventListener('click', () => { try { localStorage.getItem(key) === '1' ? localStorage.removeItem(key) : localStorage.setItem(key, '1'); refresh(); } catch { status.textContent = 'Saving is unavailable in this browser.'; } });
     } catch { save.hidden = true; }
   }
