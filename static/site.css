@@ -150,3 +150,5 @@ h1,h2,h3,.wordmark,.article-page>h1{font-family:'Source Serif 4',Georgia,serif;l
  .latest-meta{display:flex;gap:8px;align-items:baseline;margin:0}
  .latest-meta .time{font-size:13px;color:#666}
 }
+
+.mobile-sections-row a[aria-current=page]{color:var(--red);box-shadow:inset 0 -3px var(--red)}
