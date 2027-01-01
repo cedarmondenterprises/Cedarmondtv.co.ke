@@ -181,3 +181,6 @@ h1,h2,h3,.wordmark,.article-page>h1{font-family:'Source Serif 4',Georgia,serif;l
 .advertisement img{max-height:none!important;width:100%!important;height:auto!important;object-fit:cover}
 
 .hub-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px;margin:28px 0}.hub{border-top:3px solid var(--ink);padding-top:14px}.hub h2{font-size:22px;margin:6px 0 10px}.hub p,.hub li{font-size:14px;line-height:1.5;margin:8px 0}.hub select,.hub button{min-height:44px;padding:8px}.video-load{min-height:44px;background:#111;color:#fff;border:0;padding:10px 16px}
+
+a.eyebrow{display:inline-flex;align-items:center;min-width:44px;min-height:44px;padding:12px 4px;margin:-8px 0 0}
+.lead-copy h2,.story-card h3{margin-top:8px}
