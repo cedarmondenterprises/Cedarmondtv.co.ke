@@ -1,6 +1,6 @@
 from django.core.management.base import BaseCommand
 from django.contrib.auth.models import Group, Permission
-from news.models import BackupSettings, Category, Page
+from news.models import AdPlacement, BackupSettings, Category, Page
 
 
 PUBLIC_PAGES = [
@@ -39,3 +39,12 @@ class Command(BaseCommand):
         self.stdout.write(self.style.SUCCESS('Newsroom roles, sections and initial public pages ready. Grant staff status and assign groups in admin.'))
 
         BackupSettings.objects.get_or_create(pk=1)
+        from django.utils import timezone
+        from datetime import timedelta
+        from django.core.files import File
+        from django.conf import settings
+        if not AdPlacement.objects.filter(label='Follow Cedarmond TV on X').exists():
+            for pos in ('header','sidebar'):
+                ad=AdPlacement(label='Follow Cedarmond TV on X',position=pos,destination='https://x.com/cedarmondtv',active=True,ends_at=timezone.now()+timedelta(hours=2))
+                with open(settings.BASE_DIR/'static/x-promo.svg','rb') as fh: ad.image.save('x-promo.svg',File(fh),save=False)
+                ad.save()

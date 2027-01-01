@@ -8,7 +8,8 @@ from datetime import timedelta
 def site(request):
     pages = list(Page.objects.filter(published=True).defer('body'))
     pages_by_slug = {page.slug: page for page in pages}
-    ads = {item.position: item for item in AdPlacement.objects.filter(active=True)}
+    from django.db.models import Q
+    ads = {item.position: item for item in AdPlacement.objects.filter(active=True).filter(Q(ends_at__isnull=True)|Q(ends_at__gt=timezone.now()))}
     current_time = timezone.now()
     breaking_ticker = BreakingNewsTicker.objects.filter(active=True, starts_at__lte=current_time, ends_at__gt=current_time).first()
     adsense_config = AdSenseConfiguration.objects.first()

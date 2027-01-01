@@ -236,6 +236,7 @@ class AdPlacement(models.Model):
     image = models.ImageField(upload_to='ads/',validators=[image_size,FileExtensionValidator(['jpg','jpeg','png','webp'])])
     destination = models.URLField()
     active = models.BooleanField(default=True)
+    ends_at = models.DateTimeField(null=True,blank=True,help_text='Optional expiry. Ad hides automatically after this time.')
     def __str__(self): return self.label
 
 
