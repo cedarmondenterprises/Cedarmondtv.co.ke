@@ -28,8 +28,8 @@ PAGE_DESCRIPTIONS = {
 class Command(BaseCommand):
     help = 'Create newsroom roles, sections and initial public trust pages; no accounts or articles are created.'
     def handle(self,*args,**options):
-        for index,name in enumerate(['Kenya','Politics','Counties','Business','Technology','Culture','Sports','Health','Lifestyle','Worldwide','Opinion']):
-            Category.objects.get_or_create(slug=name.lower(),defaults={'name':name,'position':index})
+        for index,(name,slug) in enumerate([('National','kenya'),('Politics','politics'),('Counties','counties'),('Business','business'),('Technology','technology'),('Culture','culture'),('Sports','sports'),('Health','health'),('Education','education'),('Lifestyle','lifestyle'),('Worldwide','worldwide'),('Analysis','opinion')]):
+            Category.objects.update_or_create(slug=slug,defaults={'name':name,'position':index})
         reporter,_ = Group.objects.get_or_create(name='Reporter')
         editor,_ = Group.objects.get_or_create(name='Editor')
         reporter.permissions.set(Permission.objects.filter(content_type__app_label='news',codename__in=['add_article','view_article','change_article','view_category','view_author','view_tag','view_mediaasset']))

@@ -70,7 +70,7 @@ def home(request):
     stories = list(ranked_rest.exclude(pk__in=shown_ids)[:3])
     already_shown = [item.pk for item in ([lead] if lead else []) + top_stories + latest + stories]
     section_blocks = []
-    for slug in ['counties','politics','business','sports','health','worldwide','lifestyle','kenya']:
+    for slug in ['counties','opinion','politics','business','sports','health','worldwide','lifestyle','kenya']:
         category = Category.objects.filter(slug=slug).first()
         if not category:
             continue
@@ -114,8 +114,8 @@ def home(request):
         'has_supporting_stories': bool(top_stories or latest),
         'seo_title': 'Cedarmond TV | Kenyan News, Politics, Business & Culture',
         'seo_description': 'Kenyan news, politics, business, county reporting, culture, sports and analysis from Cedarmond TV.',
-        'seo_image': absolute_image_url(lead.display_image) if lead and lead.display_image else logo_url,
-        'seo_image_alt': (lead.display_alt if lead.display_alt and lead.display_alt.strip(' .') else lead.title) if lead and lead.display_image else 'Cedarmond TV',
+        'seo_image': settings.SITE_URL + settings.STATIC_URL + 'og-card.svg',
+        'seo_image_alt': 'Cedarmond TV',
         'website_schema_json': json_ld(website_schema),
     }
     return render(request, 'news/home.html', context)
