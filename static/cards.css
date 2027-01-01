@@ -61,3 +61,5 @@
 .most-read-list .most-read-card{background:transparent;border:0;border-bottom:1px solid #e5e2de;border-radius:0;padding:12px 0;display:grid;grid-template-columns:38px 1fr;column-gap:12px}
 .most-read-list .most-read-rank{grid-row:1/4;font-size:22px;color:var(--red);margin:0}
 @media(max-width:650px){.most-read-list{grid-template-columns:1fr}}
+
+.most-read-list .most-read-card{grid-template-columns:1fr}
