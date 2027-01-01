@@ -28,7 +28,7 @@ PAGE_DESCRIPTIONS = {
 class Command(BaseCommand):
     help = 'Create newsroom roles, sections and initial public trust pages; no accounts or articles are created.'
     def handle(self,*args,**options):
-        for index,name in enumerate(['Kenya','Politics','Counties','Business','Technology','Culture','Sports','Opinion']):
+        for index,name in enumerate(['Kenya','Politics','Counties','Business','Technology','Culture','Sports','Health','Lifestyle','Worldwide','Opinion']):
             Category.objects.get_or_create(slug=name.lower(),defaults={'name':name,'position':index})
         reporter,_ = Group.objects.get_or_create(name='Reporter')
         editor,_ = Group.objects.get_or_create(name='Editor')

@@ -63,6 +63,11 @@ DEFAULT_FROM_EMAIL = os.getenv('DEFAULT_FROM_EMAIL','Cedarmond TV <news@cedarmon
 
 # Optional services are never presented as working until configured.
 NEWSLETTER_ENABLED = os.getenv('NEWSLETTER_ENABLED','0') == '1'
+WHATSAPP_CHANNEL_URL = os.getenv('WHATSAPP_CHANNEL_URL','')
+X_URL = os.getenv('X_URL','')
+FACEBOOK_URL = os.getenv('FACEBOOK_URL','')
+INSTAGRAM_URL = os.getenv('INSTAGRAM_URL','')
+YOUTUBE_URL = os.getenv('YOUTUBE_URL','')
 REDIS_URL = os.getenv('REDIS_URL','')
 if REDIS_URL:
     CACHES = {'default': {'BACKEND':'django_redis.cache.RedisCache','LOCATION':REDIS_URL,'OPTIONS':{'CLIENT_CLASS':'django_redis.client.DefaultClient','SOCKET_CONNECT_TIMEOUT':3,'SOCKET_TIMEOUT':3}}}

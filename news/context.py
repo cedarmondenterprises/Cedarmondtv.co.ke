@@ -26,6 +26,7 @@ def site(request):
         'sidebar_ad': ads.get('sidebar'),
         'adsense_config': adsense_config,
         'newsletter_enabled': settings.NEWSLETTER_ENABLED,
+        'social_links': [(label,url) for label,url in [('WhatsApp Channel',settings.WHATSAPP_CHANNEL_URL),('X',settings.X_URL),('Facebook',settings.FACEBOOK_URL),('Instagram',settings.INSTAGRAM_URL),('YouTube',settings.YOUTUBE_URL)] if url],
         'footer_pages': pages,
         'privacy_page': next((page for page in pages if page.slug == 'privacy'), None),
         'about_page': next((page for page in pages if page.slug == 'about'), None),

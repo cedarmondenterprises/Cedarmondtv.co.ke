@@ -74,6 +74,9 @@ class Article(models.Model):
     def __str__(self): return self.title
     def get_absolute_url(self): return reverse('article',args=[self.slug])
     @property
+    def was_updated(self):
+        return bool(self.updated_at and self.published_at and (self.updated_at-self.published_at).total_seconds()>3600)
+    @property
     def reading_minutes(self): return max(1,math.ceil(len(strip_tags(self.body).split())/220))
     @property
     def rendered_body(self): return sanitize_html(self.body)
@@ -86,7 +89,9 @@ class Article(models.Model):
         alt = self.image_alt if self.image else (self.media_asset.alt_text if self.media_asset_id else '')
         return alt if alt and alt.strip(' .') else self.title
     @property
-    def display_credit(self): return self.image_credit if self.image else (self.media_asset.credit if self.media_asset_id else '')
+    def display_credit(self):
+        credit=self.image_credit if self.image else (self.media_asset.credit if self.media_asset_id else '')
+        return credit or 'Illustrative image'
     @transaction.atomic
     def save(self,*args,**kwargs):
         # Serialize URL changes and reserve every current/past slug permanently.
