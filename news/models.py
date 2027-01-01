@@ -420,6 +420,8 @@ class BackupSettings(models.Model):
     enabled=models.BooleanField(default=True)
     recipient_email=models.EmailField(default='cedarmondenterprises@gmail.com')
     interval_hours=models.PositiveSmallIntegerField(default=24)
+    drive_enabled=models.BooleanField(default=False,help_text='Also upload backup to Google Drive. Requires GOOGLE_DRIVE_* secrets in server .env.')
+    drive_folder_id=models.CharField(max_length=120,blank=True,help_text='Google Drive folder ID shared with the backup account.')
     last_backup_at=models.DateTimeField(null=True,blank=True)
     last_status=models.CharField(max_length=500,blank=True)
     class Meta: verbose_name='Backup settings'; verbose_name_plural='Backup settings'

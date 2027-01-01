@@ -330,16 +330,16 @@ class ElectionDeadlineAdmin(admin.ModelAdmin):
 
 @admin.register(BackupSettings)
 class BackupSettingsAdmin(admin.ModelAdmin):
-    list_display=('enabled','recipient_email','interval_hours','last_backup_at','last_status')
+    list_display=('enabled','recipient_email','interval_hours','drive_enabled','last_backup_at','last_status')
     readonly_fields=('last_backup_at','last_status')
     actions=('run_backup_now',)
     @admin.action(description='Run full backup now and email it')
     def run_backup_now(self,request,queryset):
-        from .backup import send_backup
+        from .backup import send_backup_everywhere
         from django.utils import timezone
         for cfg in queryset:
             try:
-                name,size,parts=send_backup(cfg.recipient_email); cfg.last_backup_at=timezone.now(); cfg.last_status=f'Sent {name} ({size} bytes, {parts} part(s))'; self.message_user(request,cfg.last_status)
+                cfg.last_status=send_backup_everywhere(cfg); cfg.last_backup_at=timezone.now(); self.message_user(request,cfg.last_status)
             except Exception as e:
                 cfg.last_status=f'Failed: {e}'[:500]; self.message_user(request,cfg.last_status,level='ERROR')
             cfg.save(update_fields=['last_backup_at','last_status'])
