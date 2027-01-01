@@ -256,9 +256,6 @@ def live_blog_updates(request,slug):
 def render_article(request,item,preview=False,comment_form=None,status=200):
     url = settings.SITE_URL + item.get_absolute_url()
     images = list(dict.fromkeys(filter(None, [absolute_image_url(item.display_image), absolute_image_url(item.display_thumbnail)])))
-    if len(most_read)<5:
-        seen={e['article'].pk for e in most_read}
-        for a in live.exclude(pk__in=seen).order_by('-published_at')[:5-len(most_read)]: most_read.append({'article':a,'views':0})
     logo_url = settings.SITE_URL + settings.STATIC_URL + 'cedarmond-mark.svg'
     schema = {
         '@context': 'https://schema.org',
@@ -390,9 +387,6 @@ def page(request,slug):
     item=get_object_or_404(Page,slug=slug,published=True)
     description = item.seo_description or Truncator(' '.join(strip_tags(re.sub(r'</(?:p|h[1-6]|li|div|blockquote)>', ' ', item.body, flags=re.IGNORECASE)).split())).chars(160)
     canonical = settings.SITE_URL + item.get_absolute_url()
-    if len(most_read)<5:
-        seen={e['article'].pk for e in most_read}
-        for a in live.exclude(pk__in=seen).order_by('-published_at')[:5-len(most_read)]: most_read.append({'article':a,'views':0})
     logo_url = settings.SITE_URL + settings.STATIC_URL + 'cedarmond-mark.svg'
     schema = {
         '@context': 'https://schema.org',
