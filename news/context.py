@@ -14,7 +14,7 @@ def site(request):
     adsense_config = AdSenseConfiguration.objects.first()
     return {
         'categories': Category.objects.filter(article__status='published', article__published_at__lte=current_time).distinct(),
-        'breaking_story': Article.objects.live().filter(breaking=True,published_at__gte=current_time-timedelta(hours=2)).first(),
+        'breaking_story': None,  # Bar only for manually set urgent ticker
         'breaking_ticker': breaking_ticker,
         'site_url': settings.SITE_URL,
         'canonical': settings.SITE_URL + request.path,
