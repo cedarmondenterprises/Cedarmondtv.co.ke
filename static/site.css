@@ -152,3 +152,11 @@ h1,h2,h3,.wordmark,.article-page>h1{font-family:'Source Serif 4',Georgia,serif;l
 }
 
 .mobile-sections-row a[aria-current=page]{color:var(--red);box-shadow:inset 0 -3px var(--red)}
+
+.deadline-card{border-top:3px solid var(--red);border-bottom:1px solid #ddd;padding:16px 0;margin:24px 0}
+.deadline-card h2{font-size:24px;margin:4px 0}.deadline-date{font-weight:700;color:var(--red);margin:0}
+.deadline-card a{text-decoration:underline}
+.thumb-row{display:grid;grid-template-columns:1fr 72px;gap:16px;align-items:start}
+.thumb-row .secondary-thumb{display:block}.thumb-row .secondary-thumb img{width:72px;height:72px;aspect-ratio:1;object-fit:cover}
+.most-read-num{font-family:'Source Serif 4',Georgia,serif;font-size:20px;color:#666}
+.most-read-list .most-read-card{grid-template-columns:32px 1fr}

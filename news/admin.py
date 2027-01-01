@@ -7,7 +7,7 @@ from django.db.models import Sum
 from django.urls import path
 from django.utils import timezone
 from simple_history.admin import SimpleHistoryAdmin
-from .models import Article, ArticleDailyView, Category, Author, Tag, Subscription, ReaderMessage, AdPlacement, AdSenseConfiguration, BreakingNewsTicker, LiveBlog, LiveBlogUpdate, Page, Campaign, MediaAsset, DraftRecovery, StoryComment
+from .models import ElectionDeadline, Article, ArticleDailyView, Category, Author, Tag, Subscription, ReaderMessage, AdPlacement, AdSenseConfiguration, BreakingNewsTicker, LiveBlog, LiveBlogUpdate, Page, Campaign, MediaAsset, DraftRecovery, StoryComment, ElectionDeadline
 from .newsletter import queue_campaign
 admin.site.site_header = 'Cedarmond TV · Newsroom'
 admin.site.site_title = 'Cedarmond TV Newsroom'
@@ -323,3 +323,7 @@ class MediaAssetAdmin(admin.ModelAdmin):
         if not obj or not obj.image: return 'Upload an image to preview it.'
         from django.utils.html import format_html
         return format_html('<img src="{}" alt="{}" style="max-width:160px;height:auto">',obj.thumbnail.url if obj.thumbnail else obj.image.url,obj.alt_text)
+
+@admin.register(ElectionDeadline)
+class ElectionDeadlineAdmin(admin.ModelAdmin):
+    list_display=('date','title','active'); list_filter=('active',)

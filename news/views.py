@@ -21,7 +21,7 @@ from django.views.decorators.http import require_http_methods
 from django.utils import timezone
 from django.utils.html import strip_tags
 from django.utils.text import Truncator
-from .models import Article, ArticleDailyView, ArticleURL, Category, Author, LiveBlog, LiveBlogUpdate, Tag, Subscription, Page, StoryComment
+from .models import ElectionDeadline, Article, ArticleDailyView, ArticleURL, Category, Author, LiveBlog, LiveBlogUpdate, Tag, Subscription, Page, StoryComment
 from .analytics import record_article_view
 from .forms import SubscribeForm, ContactForm, StoryCommentForm
 
@@ -70,7 +70,7 @@ def home(request):
     stories = list(ranked_rest.exclude(pk__in=shown_ids)[:3])
     already_shown = [item.pk for item in ([lead] if lead else []) + top_stories + latest + stories]
     section_blocks = []
-    for slug in ['counties','opinion','politics','business','sports','health','worldwide','lifestyle','kenya']:
+    for slug in ['politics','counties','business','opinion','sports','health','worldwide','lifestyle','kenya']:
         category = Category.objects.filter(slug=slug).first()
         if not category:
             continue
@@ -111,6 +111,7 @@ def home(request):
         'picks': list(live.filter(editors_pick=True).exclude(pk__in=already_shown).order_by('-homepage_rank','-published_at')[:3]),
         'most_read': most_read,
         'section_blocks': section_blocks,
+        'election_deadline': ElectionDeadline.objects.filter(active=True,date__gte=timezone.localdate()).first(),
         'has_supporting_stories': bool(top_stories or latest),
         'seo_title': 'Cedarmond TV | Kenyan News, Politics, Business & Culture',
         'seo_description': 'Kenyan news, politics, business, county reporting, culture, sports and analysis from Cedarmond TV.',

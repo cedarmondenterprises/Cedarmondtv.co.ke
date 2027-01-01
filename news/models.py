@@ -398,3 +398,14 @@ class StoryComment(models.Model):
         ordering=['-created_at','-pk']
         indexes=[models.Index(fields=['article','status','-created_at'])]
     def __str__(self): return f'{self.display_name} on {self.article}'
+
+
+class ElectionDeadline(models.Model):
+    title=models.CharField(max_length=160)
+    date=models.DateField()
+    meaning=models.TextField(max_length=400)
+    source_label=models.CharField(max_length=80,default='Official source')
+    source_url=models.URLField()
+    active=models.BooleanField(default=True)
+    class Meta: ordering=['date']
+    def __str__(self): return f'{self.date} {self.title}'
