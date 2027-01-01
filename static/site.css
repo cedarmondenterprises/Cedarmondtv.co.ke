@@ -97,3 +97,5 @@ h1,h2,h3,.wordmark,.article-page>h1{font-family:'Source Serif 4',Georgia,serif;l
  .front-grid,.headline-mix,.counties-layout{gap:16px}
  .more-news,.picks,.section-block,.most-read{margin:24px 0}
 }
+
+.consent-banner[hidden]{display:none!important}
