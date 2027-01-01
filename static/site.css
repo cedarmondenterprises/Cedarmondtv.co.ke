@@ -136,3 +136,17 @@ h1,h2,h3,.wordmark,.article-page>h1{font-family:'Source Serif 4',Georgia,serif;l
  .drawer-close{width:44px;height:44px;margin-left:auto;display:block;background:none;border:0;font-size:32px;line-height:1;cursor:pointer}
  body.drawer-open{overflow:hidden}
 }
+
+.eyebrow{color:var(--red)!important;letter-spacing:.02em;font-size:13px;font-weight:700}
+.secondary-thumb{display:none}
+@media(max-width:900px){
+ .top-stories{display:grid;grid-template-columns:1fr;gap:0}
+ .top-stories article{display:grid;grid-template-columns:1fr 96px;gap:16px;padding:16px 0;border-bottom:1px solid #ddd;align-items:start}
+ .top-stories h3{font-size:18px;line-height:1.25}
+ .secondary-thumb{display:block}.secondary-thumb img{width:96px;height:96px;aspect-ratio:1;object-fit:cover}
+ .latest{border-left:0!important;padding:0;margin:24px 0;height:auto;max-height:none;overflow:visible}
+ .latest article{padding:16px 0}
+ .latest h3{font-size:18px;line-height:1.25;margin:4px 0 0}
+ .latest-meta{display:flex;gap:8px;align-items:baseline;margin:0}
+ .latest-meta .time{font-size:13px;color:#666}
+}

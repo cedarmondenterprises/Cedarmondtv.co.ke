@@ -77,7 +77,8 @@ class Article(models.Model):
     @property
     def display_title(self):
         # House style: sentence case, KSh currency (KSh650m, KSh9.66bn).
-        title = re.sub(r'\b(?:KSh|Sh)\s?([\d,.]+)\s*(?:Billion|billion|bn)\b', r'KSh\1bn', self.title)
+        title = re.sub(r'^Analysis:\s*','',self.title,flags=re.I)
+        title = re.sub(r'\b(?:KSh|Sh)\s?([\d,.]+)\s*(?:Billion|billion|bn)\b', r'KSh\1bn', title)
         title = re.sub(r'\b(?:KSh|Sh)\s?([\d,.]+)\s*(?:Million|million|m)\b', r'KSh\1m', title)
         title = re.sub(r'\bSh\s?([\d,.]+)', r'KSh\1', title)
         keep = {'Kenya','Kenyan','Nairobi','Ruto','Sifuna','Edwin','William','Gachagua','Kalonzo','Musyoka','Muturi','Atwoli','Sakaja','Charlene','George','Kisumu','Kakamega','Mombasa','Kisii','Nyamira','Narok','Taita','Taveta','Bukhungu','Sirisia','Mukono','Sudan','Somalia','Rwanda','Canada','Quebec','Bayern','Munich','Ajax','Linda','Mwananchi','January','February','March','April','May','June','July','August','September','October','November','December','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday','Christmas','State','House','High','Court','Supreme','Parliament','Senate','National','Assembly','Commonwealth','Africa','African','East','West','North','South','Central','Bank','Treasury','Forest','Champions','Labour','Grade','Judicial','Service','Commission','M-Pesa','Airtel','Money','SportPesa','Shujaa','Morans','Sevens','Circuit','Kenya','Power','Prisons','Met','Wayne','Lil','Walk','Fame','Sultan','Hamud','Makueni','Nabkoi','Junction','Ogamba','Ndindi','Nyoro','Justin','Marsden','Madoka','Karen','Boni','Bonnie','Waluke','Majembe','Munaswar','Talanta','Stadium','Bien','Triza','Emmanuel','Mutisya','Koskei','Dahabshiil','ICC','UN','UHC','SHA','IEBC','KRA','EPRA','NTSA','FIFA','AFCON','KCSE','JKIA','DCI','ODM','UDA','JSC','KSh'}
