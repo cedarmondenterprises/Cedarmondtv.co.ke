@@ -17,3 +17,9 @@
 @media(max-width:650px){.front-grid.single-lead{display:block}.front-grid .lead h2,.front-grid.no-lead-image .lead h2{font-size:30px;line-height:1.16;letter-spacing:-.3px}.card-grid .story-card h3{font-size:19px;line-height:1.25}}
 
 @media(max-width:650px){.navigation{width:calc(100% - 32px)}}
+
+/* Article reading typography */
+.article-page>h1,.article-summary,.prose,.prose h2,.prose h3{font-family:'Open Sans',Arial,sans-serif}
+.article-page>h1{font-weight:700;color:#010101}
+.prose{font-size:18px;line-height:28px;font-weight:400;color:#304060}
+@media(max-width:650px){.prose{font-size:18px;line-height:28px}}
