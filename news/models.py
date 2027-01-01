@@ -88,7 +88,7 @@ class Article(models.Model):
                 words.append(word)
             else:
                 words.append(word.lower())
-        return ' '.join(words)
+        return ' '.join(words).replace("'",'\u2019')
     @property
     def show_card_date(self):
         return bool(self.published_at and timezone.localtime(self.published_at).date() != timezone.localdate())
