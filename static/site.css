@@ -63,3 +63,37 @@ h1,h2,h3,.wordmark{font-family:'Archivo',Arial,sans-serif;letter-spacing:-.02em}
 .consent-banner button{padding:9px 16px;margin-left:8px;border:1px solid #fff;background:transparent;color:#fff;cursor:pointer}
 #consent-accept{background:var(--red);border-color:var(--red)}
 @media(max-width:650px){.consent-banner{flex-direction:column;align-items:stretch}}
+
+/* Design system: Source Serif headlines, Source Sans UI/body, 8px grid, lines not boxes */
+:root{--red:#ba122b;--ink:#111;--muted:#666;--line:#ddd;--paper:#fff}
+body{font-family:'Source Sans 3',Arial,sans-serif;color:#111;background:#fff}
+h1,h2,h3,.wordmark,.article-page>h1{font-family:'Source Serif 4',Georgia,serif;letter-spacing:-.01em}
+.prose,.article-summary{font-family:'Source Sans 3',Arial,sans-serif}
+.utility{display:none}
+.masthead{min-height:72px}.edition{display:none}.wordmark{margin:auto}
+.briefing{border:0;padding:8px}
+.navigation{overflow-x:auto;scrollbar-width:none;gap:24px}.navigation::-webkit-scrollbar{display:none}
+.section-heading{border-top:1px solid #111;padding:16px 0 8px}
+.section-heading h1,.section-heading h2{font-size:24px}
+.eyebrow{color:#666}.section-counties .eyebrow,.counties-layout .eyebrow{border:0;padding:0;border-radius:0;color:#666}
+.story-card,.top-stories .story-card,.card-grid .story-card,.latest,.latest article,.most-read,.most-read-card,.picks,.section-alt,.section-list,.article-aside{box-shadow:none!important;border-radius:0!important;background:#fff!important;border:0!important}
+.story-card{border-bottom:1px solid var(--line)!important;padding-bottom:16px}
+.latest{border-left:1px solid var(--line)!important;padding:0 0 0 16px}
+.latest article{border-bottom:1px solid var(--line)!important;padding:8px 0;margin:0}
+.most-read,.picks,.section-alt{padding:0}
+.most-read-rank{display:none}
+.section-list{padding:0}.section-list article{padding:12px 0}
+.lead-image>img{aspect-ratio:16/9}.card-image img{aspect-ratio:3/2}
+.meta{font-size:13px;color:#666}
+.more-news,.picks,.section-block,.most-read{margin:32px 0}
+.wrap{width:calc(100% - 48px)}
+@media(max-width:650px){
+ .wrap{width:calc(100% - 32px)}
+ .masthead{min-height:64px}.wordmark{font-size:30px}
+ .lead h2{font-size:30px;line-height:1.15}
+ .text-headlines h3,.story-card h3,.section-list h3{font-size:20px}
+ .latest h3,.most-read-card h3{font-size:17px}
+ .meta{font-size:13px}
+ .front-grid,.headline-mix,.counties-layout{gap:16px}
+ .more-news,.picks,.section-block,.most-read{margin:24px 0}
+}
