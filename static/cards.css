@@ -42,3 +42,17 @@
 .comment-consent label{font-weight:400;color:#555}
 .comment-form .errorlist{margin:0}
 @media(max-width:650px){.reader-comments{margin-top:32px;padding-top:22px}.comment-form{padding:15px}.comment-card{padding:13px}.comment-card header{align-items:flex-start;flex-direction:column;gap:3px}}
+
+.section-block{margin:44px 0}
+.section-block .card-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+.section-alt{background:#f8f7f5;border:1px solid #e8e5e1;padding:25px}
+.section-alt .section-heading{border-top:0;padding-top:0}
+.counties-layout{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:26px}
+.counties-lead .story-card{height:100%}
+.counties-lead .card-image img{aspect-ratio:1.8}
+.section-list{display:grid;gap:0;background:#fff;border:1px solid #e8e5e1;border-radius:3px;padding:6px 20px}
+.section-list article{padding:16px 0;border-bottom:1px solid #ece9e5}
+.section-list article:last-child{border-bottom:0}
+.section-list h3{font-size:20px;margin:6px 0}
+@media(max-width:950px){.section-block .card-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.counties-layout{grid-template-columns:1fr}}
+@media(max-width:650px){.section-block{margin:32px 0}.section-alt{padding:18px 14px}.section-block .card-grid{grid-template-columns:1fr}.section-list{padding:2px 14px}}

@@ -67,8 +67,21 @@ def home(request):
     shown_ids = [item.pk for item in ([lead] if lead else []) + top_stories]
     latest = list(live.exclude(pk__in=shown_ids).order_by('-published_at')[:5])
     shown_ids.extend(item.pk for item in latest)
-    stories = list(ranked_rest.exclude(pk__in=shown_ids)[:6])
+    stories = list(ranked_rest.exclude(pk__in=shown_ids)[:3])
     already_shown = [item.pk for item in ([lead] if lead else []) + top_stories + latest + stories]
+    section_blocks = []
+    for slug in ['counties','politics','business','sports','health','worldwide','lifestyle','kenya']:
+        category = Category.objects.filter(slug=slug).first()
+        if not category:
+            continue
+        items = list(live.filter(category=category).exclude(pk__in=already_shown).order_by('-homepage_rank','-published_at')[:4])
+        if len(items) < 2 and slug != 'counties':
+            continue
+        if items:
+            section_blocks.append({'category': category, 'items': items, 'lead': items[0], 'rest': items[1:]})
+            already_shown.extend(item.pk for item in items)
+        if len(section_blocks) >= 4:
+            break
     popular_rows = list(ArticleDailyView.objects.filter(viewed_on__gte=timezone.localdate()-timedelta(days=6),viewed_on__lte=timezone.localdate()).values('article_id').annotate(total=Sum('view_count')).order_by('-total')[:20])
     popular_ids = [row['article_id'] for row in popular_rows]
     popular_articles = {item.pk:item for item in live.filter(pk__in=popular_ids).exclude(pk__in=already_shown)}
@@ -97,6 +110,7 @@ def home(request):
         'stories': stories,
         'picks': list(live.filter(editors_pick=True).exclude(pk__in=already_shown).order_by('-homepage_rank','-published_at')[:3]),
         'most_read': most_read,
+        'section_blocks': section_blocks,
         'has_supporting_stories': bool(top_stories or latest),
         'seo_title': 'Cedarmond TV | Kenyan News, Politics, Business & Culture',
         'seo_description': 'Kenyan news, politics, business, county reporting, culture, sports and analysis from Cedarmond TV.',
