@@ -160,3 +160,9 @@ h1,h2,h3,.wordmark,.article-page>h1{font-family:'Source Serif 4',Georgia,serif;l
 .thumb-row .secondary-thumb{display:block}.thumb-row .secondary-thumb img{width:72px;height:72px;aspect-ratio:1;object-fit:cover}
 .most-read-num{font-family:'Source Serif 4',Georgia,serif;font-size:20px;color:#666}
 .most-read-list .most-read-card{grid-template-columns:32px 1fr}
+
+.what-to-know{border-top:3px solid var(--red);border-bottom:1px solid #ddd;padding:16px 0;margin:24px 0}
+.what-to-know h2{font-size:22px;margin-bottom:8px}.what-to-know ul{margin:0;padding-left:20px}.what-to-know li{margin:8px 0;font-size:17px;line-height:1.5}
+.share a:first-child{border-color:#25D366;font-weight:700;min-height:44px}
+.share a,.share button{min-height:44px}
+.channel-follow a{text-decoration:underline;font-weight:600}

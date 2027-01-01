@@ -45,6 +45,7 @@ class Article(models.Model):
     title = models.CharField(max_length=220)
     slug = models.SlugField(unique=True,max_length=240)
     summary = models.TextField(max_length=400)
+    what_to_know = models.TextField(blank=True,help_text='Optional: three editor-approved bullets, one per line. Leave empty to hide.')
     body = ProseEditorField(extensions=EXTENSIONS,sanitize=True)
     history = HistoricalRecords()
     owner = models.ForeignKey(settings.AUTH_USER_MODEL,on_delete=models.SET_NULL,null=True,blank=True,related_name='articles')
@@ -93,6 +94,9 @@ class Article(models.Model):
     @property
     def show_card_date(self):
         return bool(self.published_at and timezone.localtime(self.published_at).date() != timezone.localdate())
+    @property
+    def what_to_know_bullets(self):
+        return [line.strip(' -•') for line in self.what_to_know.splitlines() if line.strip()][:3]
     @property
     def was_updated(self):
         return bool(self.updated_at and self.published_at and (self.updated_at-self.published_at).total_seconds()>3600)
