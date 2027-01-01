@@ -15,4 +15,9 @@
   }
   const progress = document.querySelector('.reading-progress');
   if (progress) { const update = () => { const total = document.documentElement.scrollHeight - innerHeight; progress.style.width = (total > 0 ? Math.min(100, scrollY / total * 100) : 100) + '%'; }; addEventListener('scroll', update, {passive:true}); update(); }
+  const banner=document.querySelector('#consent-banner');
+  if(banner && !localStorage.getItem('cedarmond-consent')) banner.hidden=false;
+  const setConsent=v=>{try{localStorage.setItem('cedarmond-consent',v)}catch{} banner.hidden=true;};
+  document.querySelector('#consent-accept')?.addEventListener('click',()=>setConsent('accepted'));
+  document.querySelector('#consent-reject')?.addEventListener('click',()=>setConsent('rejected'));
 })();

@@ -1,6 +1,6 @@
 from django.conf import settings
 
-from .models import AdPlacement, AdSenseConfiguration, Article, BreakingNewsTicker, Category, Page
+from .models import AdPlacement, AdSenseConfiguration, Article, BreakingNewsTicker, Category, LiveBlog, Page
 from django.utils import timezone
 from datetime import timedelta
 
@@ -13,6 +13,7 @@ def site(request):
     breaking_ticker = BreakingNewsTicker.objects.filter(active=True, starts_at__lte=current_time, ends_at__gt=current_time).first()
     adsense_config = AdSenseConfiguration.objects.first()
     return {
+        'has_live_coverage': LiveBlog.objects.filter(status__in=['live','closed']).exists(),
         'categories': Category.objects.filter(article__status='published', article__published_at__lte=current_time).distinct(),
         'breaking_story': None,  # Bar only for manually set urgent ticker
         'breaking_ticker': breaking_ticker,

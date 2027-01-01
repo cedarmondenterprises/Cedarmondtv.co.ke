@@ -57,3 +57,9 @@ h1,h2,h3,.wordmark{font-family:'Archivo',Arial,sans-serif;letter-spacing:-.02em}
 
 .share a,.share button{display:inline-flex;align-items:center;gap:8px}
 .share svg{width:20px;height:20px;flex:0 0 20px}
+
+.consent-banner{position:fixed;left:16px;right:16px;bottom:16px;z-index:40;background:#17191d;color:#fff;padding:16px;display:flex;gap:18px;align-items:center;justify-content:space-between;box-shadow:0 8px 30px rgba(0,0,0,.25)}
+.consent-banner p{margin:0;font-size:13px}.consent-banner a{text-decoration:underline}
+.consent-banner button{padding:9px 16px;margin-left:8px;border:1px solid #fff;background:transparent;color:#fff;cursor:pointer}
+#consent-accept{background:var(--red);border-color:var(--red)}
+@media(max-width:650px){.consent-banner{flex-direction:column;align-items:stretch}}
