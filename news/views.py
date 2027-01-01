@@ -85,7 +85,10 @@ def home(request):
     popular_rows = list(ArticleDailyView.objects.filter(viewed_on__gte=timezone.localdate()-timedelta(days=6),viewed_on__lte=timezone.localdate()).values('article_id').annotate(total=Sum('view_count')).order_by('-total')[:20])
     popular_ids = [row['article_id'] for row in popular_rows]
     popular_articles = {item.pk:item for item in live.filter(pk__in=popular_ids).exclude(pk__in=already_shown)}
-    most_read = [{'article':popular_articles[row['article_id']],'views':row['total']} for row in popular_rows if row['article_id'] in popular_articles][:4]
+    most_read = [{'article':popular_articles[row['article_id']],'views':row['total']} for row in popular_rows if row['article_id'] in popular_articles][:5]
+    if len(most_read)<5:
+        seen={e['article'].pk for e in most_read}
+        for a in live.exclude(pk__in=seen).order_by('-published_at')[:5-len(most_read)]: most_read.append({'article':a,'views':0})
     logo_url = settings.SITE_URL + settings.STATIC_URL + 'cedarmond-mark.svg'
     publisher = organization_schema(logo_url)
     website_schema = {
@@ -253,6 +256,9 @@ def live_blog_updates(request,slug):
 def render_article(request,item,preview=False,comment_form=None,status=200):
     url = settings.SITE_URL + item.get_absolute_url()
     images = list(dict.fromkeys(filter(None, [absolute_image_url(item.display_image), absolute_image_url(item.display_thumbnail)])))
+    if len(most_read)<5:
+        seen={e['article'].pk for e in most_read}
+        for a in live.exclude(pk__in=seen).order_by('-published_at')[:5-len(most_read)]: most_read.append({'article':a,'views':0})
     logo_url = settings.SITE_URL + settings.STATIC_URL + 'cedarmond-mark.svg'
     schema = {
         '@context': 'https://schema.org',
@@ -384,6 +390,9 @@ def page(request,slug):
     item=get_object_or_404(Page,slug=slug,published=True)
     description = item.seo_description or Truncator(' '.join(strip_tags(re.sub(r'</(?:p|h[1-6]|li|div|blockquote)>', ' ', item.body, flags=re.IGNORECASE)).split())).chars(160)
     canonical = settings.SITE_URL + item.get_absolute_url()
+    if len(most_read)<5:
+        seen={e['article'].pk for e in most_read}
+        for a in live.exclude(pk__in=seen).order_by('-published_at')[:5-len(most_read)]: most_read.append({'article':a,'views':0})
     logo_url = settings.SITE_URL + settings.STATIC_URL + 'cedarmond-mark.svg'
     schema = {
         '@context': 'https://schema.org',
