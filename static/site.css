@@ -23,3 +23,29 @@
 .article-page>h1{font-weight:700;color:#010101}
 .prose{font-size:18px;line-height:28px;font-weight:400;color:#304060}
 @media(max-width:650px){.prose{font-size:18px;line-height:28px}}
+
+/* Visual signature: Archivo headlines, thin red rule, county tag, tight scan spacing */
+h1,h2,h3,.wordmark{font-family:'Archivo',Arial,sans-serif;letter-spacing:-.02em}
+.article-page>h1{font-family:'Archivo',Arial,sans-serif}
+.section-heading{border-top:2px solid var(--red);padding:10px 0 12px}
+.section-heading h1,.section-heading h2{font-size:22px;font-weight:800;text-transform:none}
+.eyebrow{color:#555;letter-spacing:.08em}
+.section-counties .eyebrow,.counties-layout .eyebrow{display:inline-block;border:1px solid var(--red);color:var(--red);padding:2px 7px;border-radius:999px}
+.utility{background:#17191d}
+.masthead{min-height:92px}
+.navigation{min-height:42px}.navigation a{padding:11px 0 9px}
+#content{padding-top:16px}
+.front-grid{gap:20px}.lead h2{font-size:46px;line-height:1.04;font-weight:800}
+.lead-copy{padding-top:12px}.summary{font-size:16px;line-height:1.5}
+.text-headlines{display:grid;gap:0;border-right:1px solid var(--line);padding-right:20px}
+.text-headlines article{padding:14px 0;border-bottom:1px solid var(--line)}
+.text-headlines article:first-child{padding-top:2px}
+.text-headlines h3{font-size:24px;line-height:1.15;margin:6px 0}
+.headline-mix{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:22px}
+.headline-large .card-image img{aspect-ratio:1.9}
+.more-news,.picks{margin-top:28px;margin-bottom:28px}
+.section-block{margin:28px 0}
+.latest article{padding:10px 12px;margin-top:7px}.latest h3{font-size:16px;line-height:1.25}
+.most-read{margin:28px 0;padding:18px}
+@media(max-width:950px){.headline-mix{grid-template-columns:1fr}.text-headlines{border-right:0;padding-right:0}}
+@media(max-width:650px){.masthead{min-height:74px}.lead h2{font-size:32px}.text-headlines h3{font-size:20px}.section-heading h1,.section-heading h2{font-size:20px}.more-news,.picks,.section-block{margin:22px 0}.latest{padding:12px}.latest article{padding:9px 10px}}
