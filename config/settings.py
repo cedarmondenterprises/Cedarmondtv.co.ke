@@ -63,7 +63,7 @@ DEFAULT_FROM_EMAIL = os.getenv('DEFAULT_FROM_EMAIL','Cedarmond TV <news@cedarmon
 
 # Optional services are never presented as working until configured.
 NEWSLETTER_ENABLED = os.getenv('NEWSLETTER_ENABLED','0') == '1'
-WHATSAPP_CHANNEL_URL = os.getenv('WHATSAPP_CHANNEL_URL','')
+WHATSAPP_CHANNEL_URL = os.getenv('WHATSAPP_CHANNEL_URL','https://whatsapp.com/channel/0029VbArUcNEgGfV58Ucy51D')
 X_URL = os.getenv('X_URL','')
 FACEBOOK_URL = os.getenv('FACEBOOK_URL','')
 INSTAGRAM_URL = os.getenv('INSTAGRAM_URL','')
