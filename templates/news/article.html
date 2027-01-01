@@ -8,7 +8,7 @@
 <article class="article-page">
   {% if preview %}<p class="notice">EDITORIAL PREVIEW · This view is private.</p>{% endif %}
   <span class="eyebrow">{{ article.category.name }}</span><h1>{{ article.title }}</h1><p class="article-summary">{{ article.summary }}</p>
-  <div class="byline"><span class="avatar">{{ article.author.name|slice:':1' }}</span><div><a href="{{ article.author.get_absolute_url }}">{{ article.author.name }}</a><p class="meta">{{ article.published_at|date:'j F Y, H:i' }} EAT{% if article.was_updated %} · Updated {{ article.updated_at|date:'j F Y, H:i' }} EAT{% endif %} · {{ article.reading_minutes }} min read</p></div></div>
+  <div class="byline"><span class="avatar">{{ article.author.name|slice:':1' }}</span><div><a href="{{ article.author.get_absolute_url }}">{{ article.author.name }}</a><p class="meta">{{ article.published_at|date:'j F Y, H:i' }} EAT{% if article.was_updated %} · Updated {{ article.updated_at|date:'j F Y, H:i' }} EAT{% endif %}</p></div></div>
   {% if article.display_image %}<figure>{% include 'news/image.html' with item=article eager=True %}{% if article.display_credit %}<figcaption>{{ article.display_credit }}</figcaption>{% endif %}</figure>{% endif %}
   <div class="article-columns{% if not newsletter_enabled and not sidebar_ad %} article-columns-wide{% endif %}"><div class="article-main">
     <div class="share"><a href="https://wa.me/?text={{ share_text }}" rel="noopener" target="_blank">WhatsApp ↗</a><button id="copy-link" type="button">Copy link</button><button id="save-story" data-slug="{{ article.slug }}" type="button" aria-pressed="false">Save story</button><span id="share-status" role="status"></span></div>
