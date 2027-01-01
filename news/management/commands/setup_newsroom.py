@@ -1,6 +1,6 @@
 from django.core.management.base import BaseCommand
 from django.contrib.auth.models import Group, Permission
-from news.models import Category, Page
+from news.models import BackupSettings, Category, Page
 
 
 PUBLIC_PAGES = [
@@ -37,3 +37,5 @@ class Command(BaseCommand):
         for title,slug,position,body in PUBLIC_PAGES:
             Page.objects.get_or_create(slug=slug,defaults={'title':title,'position':position,'body':body,'seo_description':PAGE_DESCRIPTIONS.get(slug,''),'published':True})
         self.stdout.write(self.style.SUCCESS('Newsroom roles, sections and initial public pages ready. Grant staff status and assign groups in admin.'))
+
+        BackupSettings.objects.get_or_create(pk=1)

@@ -413,3 +413,15 @@ class ElectionDeadline(models.Model):
     active=models.BooleanField(default=True)
     class Meta: ordering=['date']
     def __str__(self): return f'{self.date} {self.title}'
+
+
+class BackupSettings(models.Model):
+    id=models.PositiveSmallIntegerField(primary_key=True,default=1,editable=False)
+    enabled=models.BooleanField(default=True)
+    recipient_email=models.EmailField(default='cedarmondenterprises@gmail.com')
+    interval_hours=models.PositiveSmallIntegerField(default=24)
+    last_backup_at=models.DateTimeField(null=True,blank=True)
+    last_status=models.CharField(max_length=500,blank=True)
+    class Meta: verbose_name='Backup settings'; verbose_name_plural='Backup settings'
+    def save(self,*a,**k): self.pk=1; super().save(*a,**k)
+    def __str__(self): return 'Automatic backup settings'
