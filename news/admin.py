@@ -7,7 +7,7 @@ from django.db.models import Sum
 from django.urls import path
 from django.utils import timezone
 from simple_history.admin import SimpleHistoryAdmin
-from .models import BackupSettings, ElectionDeadline, Article, ArticleDailyView, Category, Author, Tag, Subscription, ReaderMessage, AdPlacement, AdSenseConfiguration, BreakingNewsTicker, LiveBlog, LiveBlogUpdate, Page, Campaign, MediaAsset, DraftRecovery, StoryComment, ElectionDeadline
+from .models import BackupSettings, ElectionDeadline,HomepageItem, Article, ArticleDailyView, Category, Author, Tag, Subscription, ReaderMessage, AdPlacement, AdSenseConfiguration, BreakingNewsTicker, LiveBlog, LiveBlogUpdate, Page, Campaign, MediaAsset, DraftRecovery, StoryComment, ElectionDeadline
 from .newsletter import queue_campaign
 admin.site.site_header = 'Cedarmond TV · Newsroom'
 admin.site.site_title = 'Cedarmond TV Newsroom'
@@ -343,3 +343,7 @@ class BackupSettingsAdmin(admin.ModelAdmin):
             except Exception as e:
                 cfg.last_status=f'Failed: {e}'[:500]; self.message_user(request,cfg.last_status,level='ERROR')
             cfg.save(update_fields=['last_backup_at','last_status'])
+
+@admin.register(HomepageItem)
+class HomepageItemAdmin(admin.ModelAdmin):
+ list_display=('kind','title','verdict','position','active','updated_at');list_filter=('kind','active');list_editable=('position','active')

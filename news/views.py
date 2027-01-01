@@ -21,7 +21,7 @@ from django.views.decorators.http import require_http_methods
 from django.utils import timezone
 from django.utils.html import strip_tags
 from django.utils.text import Truncator
-from .models import ElectionDeadline, Article, ArticleDailyView, ArticleURL, Category, Author, LiveBlog, LiveBlogUpdate, Tag, Subscription, Page, StoryComment
+from .models import ElectionDeadline, HomepageItem, Article, ArticleDailyView, ArticleURL, Category, Author, LiveBlog, LiveBlogUpdate, Tag, Subscription, Page, StoryComment
 from .analytics import record_article_view
 from .forms import SubscribeForm, ContactForm, StoryCommentForm
 
@@ -103,7 +103,15 @@ def home(request):
             },
         ],
     }
+    hp={k:list(HomepageItem.objects.filter(kind=k,active=True)[:5]) for k in ['brief','election','explainer','factcheck','video','money','fixture']}
+    counties=['Mombasa', 'Kwale', 'Kilifi', 'Tana River', 'Lamu', 'Taita Taveta', 'Garissa', 'Wajir', 'Mandera', 'Marsabit', 'Isiolo', 'Meru', 'Tharaka Nithi', 'Embu', 'Kitui', 'Machakos', 'Makueni', 'Nyandarua', 'Nyeri', 'Kirinyaga', 'Muranga', 'Kiambu', 'Turkana', 'West Pokot', 'Samburu', 'Trans Nzoia', 'Uasin Gishu', 'Elgeyo Marakwet', 'Nandi', 'Baringo', 'Laikipia', 'Nakuru', 'Narok', 'Kajiado', 'Kericho', 'Bomet', 'Kakamega', 'Vihiga', 'Bungoma', 'Busia', 'Siaya', 'Kisumu', 'Homa Bay', 'Migori', 'Kisii', 'Nyamira', 'Nairobi']
+    selected_county=request.GET.get('county','')
+    county_stories=list(live.filter(title__icontains=selected_county)[:5]) if selected_county in counties else []
+    if selected_county in counties and not county_stories: county_stories=list(live.filter(body__icontains=selected_county)[:5])
+    developing=LiveBlog.objects.filter(status__in=['live','closed']).order_by('-updated_at').first()
     context = {
+        'hp':hp,'counties':counties,'selected_county':selected_county,'county_stories':county_stories,'developing':developing,
+        'developing_updates':list(developing.updates.order_by('created_at')[:10]) if developing else [],
         'lead': lead,
         'top_stories': top_stories,
         'latest': latest,

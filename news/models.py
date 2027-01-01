@@ -435,3 +435,18 @@ class BackupSettings(models.Model):
     class Meta: verbose_name='Backup settings'; verbose_name_plural='Backup settings'
     def save(self,*a,**k): self.pk=1; super().save(*a,**k)
     def __str__(self): return 'Automatic backup settings'
+
+class HomepageItem(models.Model):
+    KINDS=[('brief','Today in brief'),('election','Election 2027 hub'),('explainer','Explainer'),('factcheck','Fact-check'),('video','Video'),('money','Money box'),('fixture','Sports fixture')]
+    kind=models.CharField(max_length=20,choices=KINDS,db_index=True)
+    title=models.CharField(max_length=220)
+    text=models.TextField(blank=True,max_length=600)
+    verdict=models.CharField(max_length=60,blank=True,help_text='Fact-check verdict e.g. True, False, Misleading')
+    url=models.URLField(blank=True)
+    source_label=models.CharField(max_length=100,blank=True)
+    video_url=models.URLField(blank=True,help_text='MP4/WebM or YouTube embed URL; loads only when tapped')
+    position=models.PositiveSmallIntegerField(default=0)
+    active=models.BooleanField(default=True)
+    updated_at=models.DateTimeField(auto_now=True)
+    class Meta: ordering=['kind','position','-updated_at']
+    def __str__(self): return f'{self.get_kind_display()}: {self.title}'
