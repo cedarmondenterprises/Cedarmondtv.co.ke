@@ -7,7 +7,7 @@
 <div class="breadcrumb"><a href="/">Home</a> / <a href="{{ article.category.get_absolute_url }}">{{ article.category.name }}</a></div>
 <article class="article-page">
   {% if preview %}<p class="notice">EDITORIAL PREVIEW · This view is private.</p>{% endif %}
-  <span class="eyebrow">{{ article.category.name }}</span><h1>{{ article.title }}</h1><p class="article-summary">{{ article.summary }}</p>
+  <span class="eyebrow">{{ article.category.name }}</span><h1>{{ article.display_title }}</h1><p class="article-summary">{{ article.summary }}</p>
   <div class="byline"><span class="avatar">{{ article.author.name|slice:':1' }}</span><div><a href="{{ article.author.get_absolute_url }}">{{ article.author.name }}</a><p class="meta">{{ article.published_at|date:'j F Y, H:i' }} EAT{% if article.was_updated %} · Updated {{ article.updated_at|date:'j F Y, H:i' }} EAT{% endif %}</p></div></div>
   {% if article.display_image %}<figure>{% include 'news/image.html' with item=article eager=True %}{% if article.display_credit %}<figcaption>{{ article.display_credit }}</figcaption>{% endif %}</figure>{% endif %}
   <div class="article-columns{% if not newsletter_enabled and not sidebar_ad %} article-columns-wide{% endif %}"><div class="article-main">

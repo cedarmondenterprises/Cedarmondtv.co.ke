@@ -2,6 +2,7 @@ from django.conf import settings
 
 from .models import AdPlacement, AdSenseConfiguration, Article, BreakingNewsTicker, Category, Page
 from django.utils import timezone
+from datetime import timedelta
 
 
 def site(request):
@@ -13,7 +14,7 @@ def site(request):
     adsense_config = AdSenseConfiguration.objects.first()
     return {
         'categories': Category.objects.filter(article__status='published', article__published_at__lte=current_time).distinct(),
-        'breaking_story': Article.objects.live().filter(breaking=True).first(),
+        'breaking_story': Article.objects.live().filter(breaking=True,published_at__gte=current_time-timedelta(hours=2)).first(),
         'breaking_ticker': breaking_ticker,
         'site_url': settings.SITE_URL,
         'canonical': settings.SITE_URL + request.path,

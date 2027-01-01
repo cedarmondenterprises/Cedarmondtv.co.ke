@@ -1,4 +1,5 @@
 import math
+import re
 import uuid
 from django.conf import settings
 from django.utils.html import strip_tags
@@ -73,6 +74,24 @@ class Article(models.Model):
         permissions = [('publish_article','Can publish articles')]
     def __str__(self): return self.title
     def get_absolute_url(self): return reverse('article',args=[self.slug])
+    @property
+    def display_title(self):
+        # House style: sentence case, KSh currency (KSh650m, KSh9.66bn).
+        title = re.sub(r'\b(?:KSh|Sh)\s?([\d,.]+)\s*(?:Billion|billion|bn)\b', r'KSh\1bn', self.title)
+        title = re.sub(r'\b(?:KSh|Sh)\s?([\d,.]+)\s*(?:Million|million|m)\b', r'KSh\1m', title)
+        title = re.sub(r'\bSh\s?([\d,.]+)', r'KSh\1', title)
+        keep = {'Kenya','Kenyan','Nairobi','Ruto','Sifuna','Edwin','William','Gachagua','Kalonzo','Musyoka','Muturi','Atwoli','Sakaja','Charlene','George','Kisumu','Kakamega','Mombasa','Kisii','Nyamira','Narok','Taita','Taveta','Bukhungu','Sirisia','Mukono','Sudan','Somalia','Rwanda','Canada','Quebec','Bayern','Munich','Ajax','Linda','Mwananchi','January','February','March','April','May','June','July','August','September','October','November','December','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday','New','Year','Christmas','State','House','High','Court','Supreme','Parliament','Senate','National','Assembly','Commonwealth','Africa','African','East','West','North','South','Central','Bank','Treasury','Health','Sports','Business','Politics','Counties','Worldwide','Lifestyle','Safari','Rally','Forest','Champions','Labour','Grade','M-Pesa','Airtel','Money','SportPesa','Shujaa','Morans','Sevens','Circuit','Kenya','Power','Prisons','Met','Wayne','Lil','Walk','Fame','Sultan','Hamud','Makueni','Nabkoi','Junction','Ogamba','Ndindi','Nyoro','Justin','Marsden','Madoka','Karen','Boni','Bonnie','Waluke','Majembe','Munaswar','Talanta','Stadium','Bien','Triza','Emmanuel','Mutisya','Koskei','Dahabshiil','ICC','UN','UHC','SHA','IEBC','KRA','EPRA','NTSA','FIFA','AFCON','KCSE','JKIA','DCI','ODM','UDA','JSC','KSh'}
+        words=[]
+        for i,word in enumerate(title.split()):
+            core=word.strip('.,:;!?()\'"')
+            if i==0 or core in keep or core.isupper() or any(ch.isdigit() for ch in core) or '-' in core:
+                words.append(word)
+            else:
+                words.append(word.lower())
+        return ' '.join(words)
+    @property
+    def show_card_date(self):
+        return bool(self.published_at and timezone.localtime(self.published_at).date() != timezone.localdate())
     @property
     def was_updated(self):
         return bool(self.updated_at and self.published_at and (self.updated_at-self.published_at).total_seconds()>3600)
