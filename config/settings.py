@@ -65,7 +65,7 @@ DEFAULT_FROM_EMAIL = os.getenv('DEFAULT_FROM_EMAIL','Cedarmond TV <news@cedarmon
 NEWSLETTER_ENABLED = os.getenv('NEWSLETTER_ENABLED','0') == '1'
 WHATSAPP_CHANNEL_URL = os.getenv('WHATSAPP_CHANNEL_URL','https://whatsapp.com/channel/0029VbArUcNEgGfV58Ucy51D')
 X_URL = os.getenv('X_URL','')
-FACEBOOK_URL = os.getenv('FACEBOOK_URL','')
+FACEBOOK_URL = os.getenv('FACEBOOK_URL','https://www.facebook.com/Cedarmondtv')
 INSTAGRAM_URL = os.getenv('INSTAGRAM_URL','')
 YOUTUBE_URL = os.getenv('YOUTUBE_URL','')
 REDIS_URL = os.getenv('REDIS_URL','')
