@@ -102,11 +102,18 @@ class NewsroomTests(TestCase):
         self.assertEqual(ArticleURL.objects.filter(article=self.article).count(),2)
     def test_homepage_uses_premium_story_cards_and_loads_card_styles(self):
         self.article.featured=True;self.article.save()
-        for number in range(2):
+        for number in range(12):
             Article.objects.create(title=f'Additional report {number}',slug=f'additional-report-{number}',summary='Reporting from Kenya',body='<p>Verified reporting.</p>',category=self.category,author=self.author,status='published')
         response=self.client.get('/')
         self.assertContains(response,'class="story-card"')
         self.assertContains(response,'cards.css')
+    def test_display_title_keeps_proper_nouns_in_sentence_case_titles(self):
+        self.article.title='Njiru asks IEBC to publish what Smartmatic still controls'
+        self.assertEqual(self.article.display_title,'Njiru asks IEBC to publish what Smartmatic still controls')
+        self.article.title='Analysis: the January voter registration window'
+        self.assertEqual(self.article.display_title,'The January voter registration window')
+        self.article.title='President Ruto Accepts Sifuna Debate Challenge'
+        self.assertEqual(self.article.display_title,'President Ruto accepts Sifuna debate challenge')
     def test_homepage_avoids_repeating_the_lead_story(self):
         self.article.featured=True
         self.article.editors_pick=True

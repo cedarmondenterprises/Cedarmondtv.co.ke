@@ -69,6 +69,8 @@ def home(request):
     shown_ids.extend(item.pk for item in latest)
     stories = list(ranked_rest.exclude(pk__in=shown_ids)[:3])
     already_shown = [item.pk for item in ([lead] if lead else []) + top_stories + latest + stories]
+    election_stories = list(live.filter(category__slug='politics').exclude(pk__in=already_shown).order_by('-published_at')[:3])
+    already_shown.extend(item.pk for item in election_stories)
     section_blocks = []
     for slug in ['politics','counties','business','opinion','sports','health','worldwide','lifestyle','kenya']:
         category = Category.objects.filter(slug=slug).first()
@@ -88,7 +90,7 @@ def home(request):
     most_read = [{'article':popular_articles[row['article_id']],'views':row['total']} for row in popular_rows if row['article_id'] in popular_articles][:5]
     if len(most_read)<5:
         seen={e['article'].pk for e in most_read}
-        for a in live.exclude(pk__in=seen).order_by('-published_at')[:5-len(most_read)]: most_read.append({'article':a,'views':0})
+        for a in live.exclude(pk__in=seen).exclude(pk__in=already_shown).order_by('-published_at')[:5-len(most_read)]: most_read.append({'article':a,'views':0})
     logo_url = settings.SITE_URL + settings.STATIC_URL + 'cedarmond-mark.svg'
     publisher = organization_schema(logo_url)
     website_schema = {
@@ -113,7 +115,7 @@ def home(request):
     if selected_county in counties and not county_stories: county_stories=list(live.filter(body__icontains=selected_county)[:5])
     developing=LiveBlog.objects.filter(status__in=['live','closed']).order_by('-updated_at').first()
     context = {
-        'hp':hp,'election_stories':list(live.filter(category__slug='politics').order_by('-published_at')[:3]),'counties':counties,'selected_county':selected_county,'county_stories':county_stories,'developing':developing,
+        'hp':hp,'election_stories':election_stories,'counties':counties,'selected_county':selected_county,'county_stories':county_stories,'developing':developing,
         'developing_updates':list(developing.updates.order_by('created_at')[:10]) if developing else [],
         'lead': lead,
         'top_stories': top_stories,

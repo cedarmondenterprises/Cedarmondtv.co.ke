@@ -83,14 +83,23 @@ class Article(models.Model):
         title = re.sub(r'\b(?:KSh|Sh)\s?([\d,.]+)\s*(?:Million|million|m)\b', r'KSh\1m', title)
         title = re.sub(r'\bSh\s?([\d,.]+)', r'KSh\1', title)
         keep = {'Kenya','Kenyan','Nairobi','Ruto','Sifuna','Edwin','William','Gachagua','Kalonzo','Musyoka','Muturi','Atwoli','Sakaja','Charlene','George','Kisumu','Kakamega','Mombasa','Kisii','Nyamira','Narok','Taita','Taveta','Bukhungu','Sirisia','Mukono','Sudan','Somalia','Rwanda','Canada','Quebec','Bayern','Munich','Ajax','Linda','Mwananchi','January','February','March','April','May','June','July','August','September','October','November','December','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday','Christmas','State','House','High','Court','Supreme','Parliament','Senate','National','Assembly','Commonwealth','Africa','African','East','West','North','South','Central','Bank','Treasury','Forest','Champions','Labour','Grade','Judicial','Service','Commission','M-Pesa','Airtel','Money','SportPesa','Shujaa','Morans','Sevens','Circuit','Kenya','Power','Prisons','Met','Wayne','Lil','Walk','Fame','Sultan','Hamud','Makueni','Nabkoi','Junction','Ogamba','Ndindi','Nyoro','Justin','Marsden','Madoka','Karen','Boni','Bonnie','Waluke','Majembe','Munaswar','Talanta','Stadium','Bien','Triza','Emmanuel','Mutisya','Koskei','Dahabshiil','ICC','UN','UHC','SHA','IEBC','KRA','EPRA','NTSA','FIFA','AFCON','KCSE','JKIA','DCI','ODM','UDA','JSC','KSh','Chepkirui','Mailu','São','Paulo','Silvestre','Matiang’i',"Matiang'i",'Marsabit','Diani','Texas','Cambridge','Analytica','Benni','McCarthy','Al','Merrikh','Kuwait','Ebola','Eldoret','Nakuru','Thika','Meta','Kenyans'}
+        # Titles are written in sentence case, so a capitalised word after
+        # the first is a proper noun (Smartmatic, Saintfiet, Infantino...)
+        # and must keep its capital. Only convert when the stored title is
+        # itself in Title Case, where most words are capitalised.
+        raw_words = title.split()
+        rest = [w.strip('.,:;!?()\'"') for w in raw_words[1:]]
+        rest = [w for w in rest if w[:1].isalpha()]
+        title_cased = bool(rest) and sum(w[:1].isupper() for w in rest) / len(rest) > 0.6
         words=[]
-        for i,word in enumerate(title.split()):
+        for i,word in enumerate(raw_words):
             core=word.strip('.,:;!?()\'"')
-            if i==0 or core in keep or core.isupper() or any(ch.isdigit() for ch in core) or (core.split('-')[0] in keep):
+            if not title_cased or i==0 or core in keep or core.isupper() or any(ch.isdigit() for ch in core) or (core.split('-')[0] in keep):
                 words.append(word)
             else:
                 words.append(word.lower())
-        return ' '.join(words).replace("'",'\u2019')
+        result = ' '.join(words).replace("'",'\u2019')
+        return result[:1].upper() + result[1:]
     @property
     def show_card_date(self):
         return bool(self.published_at and timezone.localtime(self.published_at).date() != timezone.localdate())
