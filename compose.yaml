@@ -12,19 +12,7 @@ services:
     depends_on:
       db:
         condition: service_healthy
-      backup:
-    build: .
-    env_file: .env
-    environment:
-      POSTGRES_HOST: db
-      REDIS_URL: redis://redis:6379/0
-    command: ["python", "manage.py", "backup_worker"]
-    restart: unless-stopped
-    volumes:
-      - media:/app/media:ro
-    depends_on: [web]
-    networks: [backend, edge]
-  redis:
+      redis:
         condition: service_healthy
     healthcheck:
       test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen(urllib.request.Request('http://127.0.0.1:8000/healthz/',headers={'Host':'localhost','X-Forwarded-Proto':'https'}),timeout=5)"]
@@ -43,19 +31,7 @@ services:
     depends_on:
       db:
         condition: service_healthy
-      backup:
-    build: .
-    env_file: .env
-    environment:
-      POSTGRES_HOST: db
-      REDIS_URL: redis://redis:6379/0
-    command: ["python", "manage.py", "backup_worker"]
-    restart: unless-stopped
-    volumes:
-      - media:/app/media:ro
-    depends_on: [web]
-    networks: [backend, edge]
-  redis:
+      redis:
         condition: service_healthy
     networks: [backend, edge]
   backup:
