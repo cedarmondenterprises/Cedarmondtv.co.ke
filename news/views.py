@@ -121,7 +121,7 @@ def home(request):
         'top_stories': top_stories,
         'latest': latest,
         'stories': stories,
-        'picks': list(live.filter(editors_pick=True).exclude(pk__in=already_shown).order_by('-homepage_rank','-published_at')[:3]),
+        'picks': list(live.filter(editors_pick=True).exclude(pk__in=already_shown+[e['article'].pk for e in most_read]).order_by('-homepage_rank','-published_at')[:3]),
         'most_read': most_read,
         'section_blocks': section_blocks,
         'election_deadline': ElectionDeadline.objects.filter(active=True,date__gte=timezone.localdate()).first(),

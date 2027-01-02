@@ -114,6 +114,10 @@ class NewsroomTests(TestCase):
         self.assertEqual(self.article.display_title,'The January voter registration window')
         self.article.title='President Ruto Accepts Sifuna Debate Challenge'
         self.assertEqual(self.article.display_title,'President Ruto accepts Sifuna debate challenge')
+        self.article.title='Kenyan Infrastructure Expert Kevin Kariuki to Lead Acwa Energy and Water Expansion in Africa'
+        self.assertEqual(self.article.display_title,'Kenyan infrastructure expert Kevin Kariuki to lead Acwa energy and water expansion in Africa')
+        self.article.title='Kenya Makes Only Half the Honey It Needs as Europe Export Push Waits on Residue Plan'
+        self.assertEqual(self.article.display_title,'Kenya makes only half the honey it needs as Europe export push waits on residue plan')
     def test_homepage_avoids_repeating_the_lead_story(self):
         self.article.featured=True
         self.article.editors_pick=True
